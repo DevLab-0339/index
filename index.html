@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教室劳动互动课堂 · 值日七项任务</title>
+<style>
+/* ========== 基础样式 ========== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  background:#eef3f8;
+  color:#203047;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit}
+button:focus{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.app{max-width:1560px;margin:0 auto;padding:14px}
+
+/* ========== 顶栏 ========== */
+.topbar{
+  display:flex;align-items:center;gap:18px;
+  background:#fff;border:1px solid #dbe4f0;border-radius:18px;
+  padding:13px 18px;box-shadow:0 8px 24px rgba(33,59,96,.08);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:286px}
+.brand-icon{
+  width:50px;height:50px;border-radius:15px;color:#fff;
+  background:linear-gradient(135deg,#2563eb,#16a34a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:900;box-shadow:0 6px 16px rgba(37,99,235,.25);
+}
+.brand strong{display:block;font-size:21px;line-height:1.2;letter-spacing:.5px}
+.brand small{display:block;color:#64748b;font-size:12px;margin-top:3px}
+.progress-wrap{flex:1;min-width:220px}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:#475569}
+.progress-label b{font-size:16px;color:#1d4ed8}
+.progress-track{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(15,23,42,.12)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);border-radius:999px;transition:width .35s ease}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.top-btn{
+  border:1px solid #cbd5e1;background:#fff;color:#334155;
+  padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:700;
+  transition:transform .15s ease,background .15s ease;
+}
+.top-btn:hover{background:#f1f5f9;transform:translateY(-1px)}
+.top-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.top-btn.primary:hover{background:#1d4ed8}
+.top-btn.warn{background:#fff7ed;color:#b45309;border-color:#fed7aa}
+
+/* ========== 主体布局 ========== */
+.main{display:flex;gap:14px;margin-top:14px;align-items:flex-start}
+.side{
+  width:272px;flex:0 0 272px;background:#fff;border:1px solid #dbe4f0;
+  border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(33,59,96,.07);
+}
+.side-title{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:10px}
+.side-title span{font-size:12px;color:#64748b;font-weight:600}
+.room-map{background:#f8fafc;border:1px solid #e2e8f5;border-radius:13px;padding:9px;margin-bottom:12px}
+.room-map-title{font-size:12px;color:#64748b;font-weight:800;margin-bottom:7px}
+.room-outline{
+  position:relative;height:158px;border:3px solid #cbd5e1;border-radius:10px;
+  background:linear-gradient(180deg,#eaf2ff 0%,#f8fafc 100%);overflow:hidden;
+}
+.room-outline:after{
+  content:"教室前方";position:absolute;left:50%;top:2px;transform:translateX(-50%);
+  font-size:10px;color:#94a3b8;letter-spacing:2px;
+}
+.hotspot{
+  position:absolute;border:2px solid #cbd5e1;background:#fff;color:#334155;
+  border-radius:8px;font-weight:900;font-size:12px;cursor:pointer;
+  box-shadow:0 3px 8px rgba(15,23,42,.08);padding:2px;transition:all .18s ease;
+}
+.hotspot:hover{transform:translateY(-2px);border-color:#60a5fa}
+.hotspot.active{background:#eff6ff;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.hotspot.done{background:#dcfce7;border-color:#22c55e;color:#166534}
+.hotspot.done.active{box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+.task-list{list-style:none;margin:0;padding:0}
+.task-btn{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;
+  border:1px solid #e2e8f0;background:#fff;border-radius:12px;
+  padding:9px 10px;margin-bottom:7px;cursor:pointer;transition:all .16s ease;
+}
+.task-btn:hover{background:#f8fafc;border-color:#93c5fd;transform:translateX(2px)}
+.task-btn.active{background:#eff6ff;border-color:#60a5fa;box-shadow:inset 4px 0 0 #2563eb}
+.task-btn.done{background:#f0fdf4;border-color:#86efac}
+.task-num{
+  width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#e2e8f0;
+  color:#475569;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;
+}
+.task-btn.active .task-num{background:#2563eb;color:#fff}
+.task-btn.done .task-num{background:#22c55e;color:#fff}
+.task-main{flex:1;min-width:0}
+.task-main b{display:block;font-size:15px;color:#1e293b;white-space:nowrap}
+.task-main small{display:block;font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-status{font-size:11px;color:#64748b;font-weight:800;white-space:nowrap}
+.task-btn.done .task-status{color:#15803d}
+.side-foot{
+  margin-top:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:11px;
+  padding:10px;font-size:12px;color:#92400e;line-height:1.65;
+}
+.side-foot b{display:block;font-size:13px;margin-bottom:2px}
+
+.content{flex:1;min-width:0}
+.scene-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 2px 10px}
+.scene-head h1{font-size:27px;line-height:1.2;margin:0;color:#172554}
+.scene-head p{margin:4px 0 0;color:#64748b;font-size:14px}
+.scene-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:7px 13px;font-size:13px;font-weight:800;background:#fff;border:1px solid #cbd5e1;color:#475569;
+}
+.badge.blue{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.badge.green{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+
+/* ========== 对话引导 ========== */
+.guide-box{
+  display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 13px;
+  background:linear-gradient(135deg,#fff7ed,#fffbeb);
+  border:1px solid #fed7aa;border-left:6px solid #f59e0b;border-radius:14px;
+}
+.guide-avatar{
+  width:50px;height:50px;flex:0 0 50px;border-radius:50%;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;
+  box-shadow:0 4px 10px rgba(234,88,12,.22);
+}
+.guide-main{flex:1;min-width:0}
+.guide-name{font-size:13px;font-weight:900;color:#b45309;margin-bottom:2px}
+.guide-text{font-size:15px;color:#7c2d12;font-weight:700}
+.guide-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.guide-btn{
+  border:1px solid #fdba74;background:#fff;color:#9a3412;border-radius:9px;
+  padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;
+}
+.guide-btn:hover{background:#ffedd5}
+.guide-count{font-size:11px;color:#b45309;font-weight:800;white-space:nowrap}
+
+/* ========== 舞台与详情 ========== */
+.stage-layout{display:grid;grid-template-columns:minmax(620px,1fr) 330px;gap:14px;align-items:stretch}
+.stage-card,.detail-card{
+  background:#fff;border:1px solid #dbe4f0;border-radius:16px;
+  box-shadow:0 8px 24px rgba(33,59,96,.07);overflow:hidden;
+}
+.stage-top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;
+}
+.stage-title{font-size:15px;font-weight:900;color:#1e293b}
+.stage-hint{font-size:12px;color:#64748b;font-weight:700;text-align:right}
+.stage-reset{
+  border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:8px;
+  padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.stage-reset:hover{background:#eff6ff;border-color:#60a5fa;color:#1d4ed8}
+.stage{position:relative;height:430px;overflow:hidden;background:#f1f5f9;user-select:none;-webkit-user-select:none}
+.station-panel{display:none;height:100%;width:100%;position:relative}
+.station-panel.active{display:block}
+.stage-feedback{
+  position:absolute;right:14px;bottom:14px;z-index:80;max-width:75%;
+  background:rgba(15,23,42,.9);color:#fff;border-radius:10px;padding:9px 13px;
+  font-size:13px;font-weight:800;opacity:0;transform:translateY(8px);
+  transition:opacity .2s ease,transform .2s ease;pointer-events:none;
+}
+.stage-feedback.show{opacity:1;transform:translateY(0)}
+
+.detail-card{padding:16px}
+.detail-card h3{font-size:18px;margin:0 0 10px;color:#172554}
+.detail-steps{margin:0;padding-left:22px;font-size:14px;color:#334155}
+.detail-steps li{margin-bottom:8px;padding-left:2px}
+.tip-box{
+  margin:13px 0 12px;padding:11px 12px;background:#fffbeb;border-left:5px solid #f59e0b;
+  border-radius:10px;color:#78350f;font-size:13px;line-height:1.65;
+}
+.tip-box b{display:block;font-size:14px;color:#b45309;margin-bottom:3px}
+.status-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:12px}
+.status-label{font-size:12px;color:#64748b;font-weight:800;margin-bottom:3px}
+.status-text{font-size:18px;color:#1d4ed8;font-weight:900;line-height:1.35}
+.status-detail{font-size:12px;color:#64748b;margin-top:4px;min-height:18px}
+.finish-btn{
+  width:100%;margin-top:11px;padding:12px;border:0;border-radius:11px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:16px;font-weight:900;
+  cursor:pointer;box-shadow:0 6px 14px rgba(37,99,235,.22);
+}
+.finish-btn:hover:not(:disabled){filter:brightness(1.06)}
+.finish-btn:disabled{background:#e2e8f0;color:#94a3b8;box-shadow:none;cursor:not-allowed}
+.mini-note{font-size:11px;color:#94a3b8;margin-top:8px;text-align:center}
+
+/* ========== 擦黑板 ========== */
+.board-wrap{
+  position:absolute;left:2.2%;right:2.2%;top:12px;bottom:96px;
+  border:13px solid #8b5a2b;border-radius:10px;
+  background:linear-gradient(180deg,#174f3f,#0b382c);
+  box-shadow:0 10px 22px rgba(15,23,42,.28),inset 0 0 35px rgba(0,0,0,.32);
+}
+.board-wrap:after{
+  content:"";position:absolute;left:-13px;right:-13px;bottom:-28px;height:18px;
+  background:linear-gradient(180deg,#b45309,#92400e);border-radius:0 0 8px 8px;
+  box-shadow:0 5px 10px rgba(15,23,42,.2);
+}
+#boardCanvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;border-radius:2px}
+.eraser-cursor{
+  position:absolute;z-index:6;pointer-events:none;display:none;
+  border-radius:6px;background:linear-gradient(135deg,#f8fafc,#cbd5e1);
+  border:3px solid #64748b;box-shadow:0 3px 8px rgba(15,23,42,.35);
+  transform:translate(-50%,-50%) rotate(-12deg);opacity:.85;
+}
+.eraser-cursor.sponge{background:repeating-linear-gradient(45deg,#facc15 0 5px,#fde68a 5px 10px);border-color:#a16207}
+.eraser-cursor.small{background:linear-gradient(135deg,#fff,#e2e8f0);border-color:#2563eb}
+.board-tools{
+  position:absolute;left:0;right:0;bottom:10px;height:76px;
+  display:flex;align-items:center;gap:8px;padding:0 10px;z-index:7;
+}
+.tool-caption{font-size:12px;font-weight:900;color:#475569;margin-right:2px;line-height:1.25}
+.eraser-btn{
+  height:58px;min-width:126px;border:2px solid #cbd5e1;background:#fff;border-radius:11px;
+  display:flex;align-items:center;gap:8px;padding:6px 9px;cursor:pointer;text-align:left;
+  transition:all .15s ease;
+}
+.eraser-btn:hover{border-color:#60a5fa;transform:translateY(-2px)}
+.eraser-btn.selected{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.eraser-shape{flex:0 0 38px;height:26px;border-radius:5px;background:#e2e8f0;border:2px solid #64748b}
+.eraser-shape.felt{background:linear-gradient(135deg,#94a3b8,#475569)}
+.eraser-shape.sponge{background:repeating-linear-gradient(45deg,#facc15 0 5px,#fde68a 5px 10px);border-color:#a16207}
+.eraser-shape.small{height:18px;background:linear-gradient(135deg,#fff,#bfdbfe);border-color:#2563eb}
+.eraser-btn b{display:block;font-size:13px;color:#1e293b}
+.eraser-btn small{display:block;font-size:10px;color:#64748b}
+.board-meter{margin-left:auto;min-width:150px;text-align:right}
+.board-meter .meter-label{font-size:12px;color:#475569;font-weight:800}
+.board-meter .meter-value{font-size:20px;font-weight:900;color:#1d4ed8}
+.mini-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:3px}
+.mini-track > div{height:100%;width:0;background:#22c55e;border-radius:999px;transition:width .2s ease}
+.text-btn{
+  border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:9px;
+  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
+}
+.text-btn:hover{background:#f1f5f9}
+
+/* ========== 地面通用 ========== */
+.floor-stage{
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(148,163,184,.22) 0 2px,transparent 2px 74px),
+    repeating-linear-gradient(90deg,rgba(148,163,184,.22) 0 2px,transparent 2px 96px),
+    linear-gradient(180deg,#f8fafc,#e2e8f0);
+}
+.floor-stage:before{
+  content:"清洁区域";position:absolute;left:14px;top:10px;font-size:12px;font-weight:900;
+  color:#64748b;background:rgba(255,255,255,.85);padding:5px 10px;border-radius:999px;
+}
+.floor-tool{
+  position:absolute;z-index:12;cursor:grab;touch-action:none;
+  filter:drop-shadow(0 5px 6px rgba(15,23,42,.2));
+}
+.floor-tool:active{cursor:grabbing}
+.broom{width:46px;height:122px;left:11%;top:22%}
+.broom .handle{position:absolute;left:20px;top:0;width:7px;height:86px;background:linear-gradient(90deg,#a16207,#d97706);border-radius:5px}
+.broom .head{position:absolute;left:5px;top:80px;width:36px;height:40px;background:repeating-linear-gradient(90deg,#f59e0b 0 6px,#b45309 6px 9px);border-radius:4px 4px 10px 10px;border:2px solid #92400e}
+.mop{width:42px;height:132px;left:13%;top:20%}
+.mop .handle{position:absolute;left:17px;top:0;width:8px;height:90px;background:linear-gradient(90deg,#64748b,#94a3b8);border-radius:5px}
+.mop .head{position:absolute;left:2px;top:86px;width:38px;height:44px;background:#cbd5e1;border:2px solid #64748b;border-radius:6px 6px 12px 12px}
+.mop.wet .head{background:linear-gradient(180deg,#7dd3fc,#38bdf8);border-color:#0284c7}
+.dustpan,.bucket{
+  position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;
+  border:3px dashed #0ea5e9;background:rgba(224,242,254,.92);color:#075985;
+  border-radius:14px;font-weight:900;text-align:center;line-height:1.25;
+}
+.dustpan{right:5%;bottom:8%;width:150px;height:88px;font-size:15px}
+.dustpan:after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:10px;background:#0284c7;border-radius:5px;opacity:.35}
+.debris{
+  position:absolute;z-index:8;width:46px;height:30px;border-radius:7px;
+  background:linear-gradient(135deg,#fff7ed,#fed7aa);border:2px solid #ea580c;
+  color:#9a3412;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;touch-action:none;box-shadow:0 3px 7px rgba(15,23,42,.12);
+}
+.debris:nth-child(2n){background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#d97706}
+.debris.collected{opacity:0;transform:scale(.25) rotate(160deg);transition:all .32s ease;pointer-events:none}
+.stain{
+  position:absolute;z-index:6;width:72px;height:56px;border-radius:48% 52% 45% 55%;
+  background:radial-gradient(circle at 40% 40%,rgba(120,72,24,.72),rgba(146,64,14,.38));
+  border:2px solid rgba(120,53,15,.45);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.18);
+}
+.stain.cleaned{
+  background:radial-gradient(circle at 40% 40%,rgba(187,247,208,.9),rgba(134,239,172,.55));
+  border-color:#22c55e;color:#166534;text-shadow:none;opacity:.7;transform:scale(.9);transition:all .3s ease;
+}
+.bucket{left:7%;bottom:8%;width:124px;height:82px;font-size:14px;cursor:pointer;border-color:#2563eb;background:rgba(219,234,254,.94);color:#1e40af}
+.bucket:hover{background:#dbeafe}
+.bucket.dipped{background:#bfdbfe;border-style:solid;box-shadow:0 0 0 5px rgba(37,99,235,.14)}
+.floor-status-chip{
+  position:absolute;right:14px;top:10px;z-index:20;
+  background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;
+  font-size:13px;font-weight:900;color:#1e293b;box-shadow:0 3px 9px rgba(15,23,42,.08);
+}
+.floor-progress{
+  position:absolute;right:14px;top:78px;z-index:20;width:166px;height:8px;
+  background:#e2e8f0;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,23,42,.12);
+}
+.floor-progress > div{height:100%;width:0;background:#22c55e;border-radius:999px;transition:width .25s ease}
+.floor-progress.water > div{background:#38bdf8}
+.category-chip{
+  position:absolute;left:14px;top:8px;z-index:20;max-width:72%;
+  background:rgba(255,255,255,.94);border:1px solid #cbd5e1;border-radius:999px;
+  padding:6px 11px;font-size:11px;font-weight:800;color:#475569;
+  box-shadow:0 3px 9px rgba(15,23,42,.07);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dustpan{animation:targetPulse 1.8s ease-in-out infinite}
+@keyframes targetPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.28)}
+  50%{box-shadow:0 0 0 8px rgba(14,165,233,0)}
+}
+.broom .head:after,.mop .head:after{
+  content:"";position:absolute;left:-9px;top:-9px;width:52px;height:56px;
+  border:2px dashed rgba(37,99,235,.55);border-radius:50%;pointer-events:none;
+}
+
+/* ========== 摆桌椅 ========== */
+.desk-stage{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 49.6%,rgba(37,99,235,.10) 50%,transparent 50.4%),
+    linear-gradient(180deg,#eff6ff,#f8fafc);
+}
+.slot{
+  position:absolute;width:170px;height:122px;border:3px dashed #94a3b8;border-radius:13px;
+  background:rgba(255,255,255,.55);display:flex;align-items:flex-start;justify-content:center;
+  padding-top:7px;color:#64748b;font-size:12px;font-weight:900;
+}
+.slot.filled{border-color:#22c55e;background:rgba(220,252,231,.7);color:#15803d}
+.slot.selectable{border-color:#2563eb;background:rgba(219,234,254,.72);color:#1d4ed8;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.desk-set{
+  position:absolute;width:170px;height:122px;cursor:grab;touch-action:none;z-index:8;
+  filter:drop-shadow(0 4px 5px rgba(15,23,42,.16));
+}
+.desk-set:active{cursor:grabbing}
+.desk-set.placed{cursor:default;filter:none;z-index:4}
+.desk-set.selected{outline:4px solid #2563eb;outline-offset:3px;border-radius:12px}
+.desk-top{
+  position:absolute;left:6px;top:6px;width:158px;height:62px;border-radius:8px;
+  background:linear-gradient(180deg,#fbbf24,#f59e0b);border:3px solid #b45309;
+  display:flex;align-items:center;justify-content:center;color:#78350f;font-weight:900;font-size:15px;
+}
+.desk-top:after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:5px;background:rgba(120,53,15,.18);border-radius:4px}
+.chair{
+  position:absolute;left:46px;top:76px;width:78px;height:38px;border-radius:7px;
+  background:linear-gradient(180deg,#7dd3fc,#38bdf8);border:3px solid #0284c7;
+  display:flex;align-items:center;justify-content:center;color:#075985;font-size:13px;font-weight:900;
+}
+
+/* ========== 收拾讲台 ========== */
+.podium-stage{position:absolute;inset:0;background:linear-gradient(180deg,#f8fafc,#e2e8f0)}
+.podium-table{
+  position:absolute;left:5%;top:46%;width:90%;height:132px;border-radius:14px;
+  background:linear-gradient(180deg,#b45309,#92400e);border:4px solid #78350f;
+  box-shadow:inset 0 8px 0 rgba(255,255,255,.08),0 10px 20px rgba(120,53,15,.2);
+}
+.podium-table:after{content:"讲 台";position:absolute;right:16px;bottom:10px;color:rgba(255,255,255,.7);font-size:22px;font-weight:900;letter-spacing:8px}
+.storage-zone{
+  position:absolute;top:8%;height:74px;border:3px dashed #64748b;border-radius:11px;
+  background:#fff;color:#334155;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:12px;font-weight:900;line-height:1.25;cursor:pointer;z-index:4;
+}
+.storage-zone:hover{background:#f1f5f9;border-color:#2563eb}
+.storage-zone.target{background:#eff6ff;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.storage-zone.shake{animation:shake .35s ease}
+.podium-item{
+  position:absolute;width:98px;height:56px;border-radius:10px;background:#fff;
+  border:3px solid #f59e0b;box-shadow:0 4px 9px rgba(15,23,42,.14);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:13px;font-weight:900;color:#92400e;cursor:grab;touch-action:none;z-index:9;
+}
+.podium-item:active{cursor:grabbing}
+.podium-item.selected{outline:4px solid #2563eb;outline-offset:2px}
+.podium-item.placed{opacity:0;transform:scale(.4) rotate(15deg);transition:all .3s ease;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ========== 电器检查 ========== */
+.electric-stage{position:absolute;inset:0;background:linear-gradient(180deg,#e0f2fe,#f8fafc)}
+.device-grid{
+  position:absolute;left:4%;right:4%;top:8%;bottom:20%;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:11px;
+}
+.device{
+  position:relative;border:3px solid #ef4444;background:#fff;border-radius:14px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;
+  box-shadow:0 4px 10px rgba(15,23,42,.08);transition:all .18s ease;
+}
+.device-order{
+  position:absolute;right:9px;top:8px;width:24px;height:24px;border-radius:50%;
+  background:#e2e8f0;color:#475569;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;
+}
+.device.checked .device-order{background:#dcfce7;color:#15803d}
+.device:hover{transform:translateY(-2px)}
+.device.on{background:#fff1f2;border-color:#ef4444}
+.device.off{background:#f8fafc;border-color:#cbd5e1}
+.device.checked{border-color:#22c55e;background:#f0fdf4;box-shadow:0 0 0 3px rgba(34,197,94,.13)}
+.device-icon{
+  width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#fee2e2;color:#b91c1c;
+  display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;
+}
+.device.checked .device-icon{background:#dcfce7;color:#15803d}
+.device-name{display:block;font-size:15px;font-weight:900;color:#1e293b}
+.device-state{display:block;font-size:12px;font-weight:800;color:#dc2626}
+.device.checked .device-state{color:#15803d}
+.electric-summary{
+  position:absolute;left:4%;right:4%;bottom:4%;height:62px;background:#fff;border:1px solid #cbd5e1;
+  border-radius:13px;display:flex;align-items:center;justify-content:space-around;text-align:center;
+  box-shadow:0 4px 10px rgba(15,23,42,.06);
+}
+.electric-summary div{min-width:120px}
+.electric-summary b{display:block;font-size:19px;color:#1d4ed8}
+.electric-summary span{font-size:12px;color:#64748b;font-weight:800}
+.electric-track{
+  position:absolute;left:4%;right:4%;bottom:3px;height:7px;background:#e2e8f0;
+  border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,23,42,.12);
+}
+.electric-track > div{height:100%;width:0;background:#22c55e;border-radius:999px;transition:width .25s ease}
+
+/* ========== 清空桌面 ========== */
+.desktop-stage{position:absolute;inset:0;background:linear-gradient(180deg,#fff7ed,#f8fafc)}
+.desk-surface{
+  position:absolute;left:4%;right:4%;top:18%;bottom:23%;
+  border:12px solid #92400e;border-radius:16px;
+  background:linear-gradient(180deg,#fcd34d,#fbbf24);
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.18),0 9px 20px rgba(146,64,14,.2);
+}
+.desk-surface:after{
+  content:"桌面清空区";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:34px;font-weight:900;color:rgba(120,53,15,.16);letter-spacing:8px;white-space:nowrap;
+}
+.drop-zone{
+  position:absolute;bottom:4%;width:210px;height:70px;border:3px dashed #2563eb;border-radius:13px;
+  background:#eff6ff;color:#1e40af;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;cursor:pointer;z-index:4;
+}
+.drop-zone.bin{right:6%;border-color:#16a34a;background:#f0fdf4;color:#166534}
+.drop-zone.bag{left:6%}
+.drop-zone.selected-hint,.drop-zone.target{box-shadow:0 0 0 5px rgba(37,99,235,.18);border-style:solid}
+.drop-zone.shake{animation:shake .35s ease}
+.desk-item{
+  position:absolute;width:94px;height:58px;border-radius:10px;background:#fff;
+  border:3px solid #2563eb;box-shadow:0 4px 9px rgba(15,23,42,.13);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:13px;font-weight:900;color:#1e40af;cursor:grab;touch-action:none;z-index:9;
+}
+.desk-item.to-bin{border-color:#16a34a;color:#166534}
+.desk-item:active{cursor:grabbing}
+.desk-item.selected{outline:4px solid #f59e0b;outline-offset:2px}
+.desk-item.placed{opacity:0;transform:scale(.35) rotate(20deg);transition:all .3s ease;pointer-events:none}
+
+/* ========== 提示、弹窗与彩纸 ========== */
+.toast{
+  position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-8px);
+  background:rgba(15,23,42,.94);color:#fff;border-radius:999px;padding:11px 20px;
+  font-size:15px;font-weight:800;opacity:0;pointer-events:none;z-index:9999;
+  transition:opacity .2s ease,transform .2s ease;box-shadow:0 8px 20px rgba(15,23,42,.25);
+  max-width:90%;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-mask{
+  position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(15,23,42,.58);
+  display:none;align-items:center;justify-content:center;z-index:10000;padding:18px;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:22px;padding:28px;max-width:580px;width:100%;text-align:center;
+  box-shadow:0 24px 60px rgba(15,23,42,.35);
+}
+.modal-icon{font-size:54px;font-weight:900;line-height:1;margin-bottom:8px}
+.modal h2{font-size:28px;color:#172554;margin:6px 0 8px}
+.modal p{color:#475569;font-size:15px;margin:6px 0 14px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:left;margin:14px 0}
+.summary-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px;font-size:13px;font-weight:800;color:#334155}
+.summary-item.done{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:10001;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+
+/* ========== 响应式 ========== */
+@media (max-width:1240px){
+  .stage-layout{grid-template-columns:minmax(560px,1fr) 300px}
+  .side{width:240px;flex-basis:240px}
+  .brand{min-width:250px}
+  .topbar{gap:12px}
+}
+@media (max-width:1020px){
+  .main{flex-direction:column}
+  .side{width:100%;flex:auto}
+  .stage-layout{grid-template-columns:1fr}
+  .task-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 8px}
+  .topbar{flex-wrap:wrap}
+  .progress-wrap{order:3;flex-basis:100%}
+}
+@media (max-width:720px){
+  .app{padding:8px}
+  .brand{min-width:auto;flex:1}
+  .brand strong{font-size:17px}
+  .top-actions{width:100%;justify-content:flex-start}
+  .stage{height:400px}
+  .task-list{grid-template-columns:1fr}
+  .board-tools{flex-wrap:wrap;height:auto;bottom:6px}
+  .eraser-btn{min-width:112px}
+  .guide-box{flex-wrap:wrap}
+  .guide-actions{width:100%;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">劳</div>
+      <div><strong>教室劳动互动课堂</strong><small>七项值日任务 · 点一点、拖一拖、学得清清楚楚</small></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>任务完成进度</span><b id="progressText">0/7</b></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn warn" id="guideSkipTop" type="button">一键跳过引导</button>
+      <button class="top-btn" id="guideReplay" type="button">重播引导</button>
+      <button class="top-btn" id="resetAll" type="button">重新开始</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="side">
+      <div class="side-title">值日任务清单 <span>点击区域即可切换</span></div>
+      <div class="room-map">
+        <div class="room-map-title">教室劳动区域导览</div>
+        <div class="room-outline" id="roomOutline"></div>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+      <div class="side-foot">
+        <b>演示提示</b>
+        支持鼠标与触屏操作。拖动物品时，可按住并移动到目标框；也可先点击物品，再点击收纳位置。
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="scene-head">
+        <div>
+          <h1 id="sceneTitle">擦黑板</h1>
+          <p id="sceneSub">观察板书、选择板擦、分区擦净</p>
+        </div>
+        <div class="scene-badges">
+          <span class="badge blue" id="taskBadge">进行中</span>
+          <span class="badge green">劳动小课堂</span>
+        </div>
+      </div>
+
+      <div class="guide-box" id="guideBox">
+        <div class="guide-avatar">导</div>
+        <div class="guide-main">
+          <div class="guide-name">值日小助手 · 对话引导 <span class="guide-count" id="guideCount">1/3</span></div>
+          <div class="guide-text" id="guideText">欢迎参加今天的值日！</div>
+        </div>
+        <div class="guide-actions">
+          <button class="guide-btn" id="guidePrev" type="button">上一条</button>
+          <button class="guide-btn" id="guideNext" type="button">下一条</button>
+          <button class="guide-btn" id="guideSkipInline" type="button">一键跳过引导</button>
+        </div>
+      </div>
+
+      <div class="stage-layout">
+        <div class="stage-card">
+          <div class="stage-top">
+            <span class="stage-title" id="stageTitle">黑板清洁区</span>
+            <span class="stage-hint" id="stageHint">按住黑板擦，在字迹上拖动</span>
+            <button class="stage-reset" id="stageReset" type="button">重置当前区域</button>
+          </div>
+          <div class="stage" id="stageRoot">
+
+            <!-- 擦黑板 -->
+            <div class="station-panel active" id="panel-board">
+              <div class="board-wrap" id="boardWrap">
+                <canvas id="boardCanvas" width="960" height="390" aria-label="可擦除的黑板"></canvas>
+                <div class="eraser-cursor" id="eraserCursor"></div>
+              </div>
+              <div class="board-tools">
+                <div class="tool-caption">选择<br>黑板擦</div>
+                <button class="eraser-btn selected" type="button" data-eraser="felt">
+                  <span class="eraser-shape felt"></span><span><b>大号毡擦</b><small>大面积快速擦</small></span>
+                </button>
+                <button class="eraser-btn" type="button" data-eraser="sponge">
+                  <span class="eraser-shape sponge"></span><span><b>海绵板擦</b><small>吸粉更均匀</small></span>
+                </button>
+                <button class="eraser-btn" type="button" data-eraser="small">
+                  <span class="eraser-shape small"></span><span><b>边角窄擦</b><small>处理细线与边角</small></span>
+                </button>
+                <button class="text-btn" id="boardRedraw" type="button">重画粉笔字</button>
+                <div class="board-meter">
+                  <div><span class="meter-label">实时擦除</span> <span class="meter-value" id="boardPercent">0%</span></div>
+                  <div class="mini-track"><div id="boardBarFill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 扫地 -->
+            <div class="station-panel" id="panel-sweep">
+              <div class="floor-stage" id="sweepStage">
+                <div class="floor-tool broom" id="broom" title="按住拖动扫帚"><span class="handle"></span><span class="head"></span></div>
+                <div class="dustpan" id="sweepBin">簸箕<br>收集区</div>
+                <div id="debrisLayer"></div>
+                <div class="floor-status-chip" id="sweepChip">已扫入 0/8</div>
+                <div class="floor-progress"><div id="sweepBar"></div></div>
+              </div>
+            </div>
+
+            <!-- 拖地 -->
+            <div class="station-panel" id="panel-mop">
+              <div class="floor-stage" id="mopStage">
+                <div class="bucket" id="mopBucket" title="点击浸湿拖把">点击浸湿<br>拖把</div>
+                <div class="floor-tool mop" id="mop" title="按住拖动拖把"><span class="handle"></span><span class="head"></span></div>
+                <div id="stainLayer"></div>
+                <div class="floor-status-chip" id="mopChip">水 100% · 已清洁 0/6</div>
+                <div class="floor-progress water"><div id="waterBar"></div></div>
+              </div>
+            </div>
+
+            <!-- 摆桌椅 -->
+            <div class="station-panel" id="panel-desks">
+              <div class="desk-stage" id="deskStage">
+                <div id="slotLayer"></div>
+                <div id="deskLayer"></div>
+                <div class="floor-status-chip" id="deskChip">已归位 0/4 套</div>
+              </div>
+            </div>
+
+            <!-- 收拾讲台 -->
+            <div class="station-panel" id="panel-podium">
+              <div class="podium-stage" id="podiumStage">
+                <div class="podium-table"></div>
+                <div id="podiumZoneLayer"></div>
+                <div id="podiumItemLayer"></div>
+                <div class="category-chip">粉笔盒→粉笔格 · 教科书→书本区 · 教案本→资料区 · 教鞭→教具筒 · 板擦→托盘</div>
+                <div class="floor-status-chip" id="podiumChip">已收纳 0/5 件</div>
+              </div>
+            </div>
+
+            <!-- 检查电器 -->
+            <div class="station-panel" id="panel-electric">
+              <div class="electric-stage" id="electricStage">
+                <div class="device-grid" id="deviceGrid"></div>
+                <div class="category-chip">建议顺序：教学设备 → 照明风扇 → 空调；每台都要点击确认</div>
+                <div class="electric-summary">
+                  <div><b id="electricCheckedText">0/6</b><span>已检查设备</span></div>
+                  <div><b id="electricOnText">5</b><span>仍开启设备</span></div>
+                  <div><b id="electricResultText">检查中</b><span>当前结果</span></div>
+                </div>
+                <div class="electric-track"><div id="electricBar"></div></div>
+              </div>
+            </div>
+
+            <!-- 清空桌面 -->
+            <div class="station-panel" id="panel-desktop">
+              <div class="desktop-stage" id="desktopStage">
+                <div class="desk-surface"></div>
+                <div class="drop-zone bag" id="deskBag">书包 / 收纳篮</div>
+                <div class="drop-zone bin" id="deskBin">垃圾桶</div>
+                <div id="deskItemLayer"></div>
+                <div class="category-chip">学习用品 → 书包 / 收纳篮 · 纸屑废纸 → 垃圾桶</div>
+                <div class="floor-status-chip" id="desktopChip">已清空 0/6 件</div>
+                <div class="floor-progress"><div id="desktopBar"></div></div>
+              </div>
+            </div>
+
+            <div class="stage-feedback" id="stageFeedback"></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h3>操作细节</h3>
+          <ol class="detail-steps" id="detailSteps"></ol>
+          <div class="tip-box"><b>小贴士</b><div id="tipText"></div></div>
+          <div class="status-box">
+            <div class="status-label">当前任务状态</div>
+            <div class="status-text" id="statusText">已擦除 0%</div>
+            <div class="status-detail" id="statusDetail">尚未开始，按提示操作。</div>
+            <button class="finish-btn" id="finishBtn" type="button" disabled>未达到完成条件</button>
+            <div class="mini-note">达标后点击“完成本项”，进度条会立即更新</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-mask" id="finalModal">
+  <div class="modal">
+    <div class="modal-icon">★</div>
+    <h2>七项劳动任务全部完成！</h2>
+    <p>你把教室整理得干净、整齐、安全。值日生工作满分！</p>
+    <div class="summary-grid" id="finalSummary"></div>
+    <div class="modal-actions">
+      <button class="top-btn primary" id="againBtn" type="button">再来一遍</button>
+      <button class="top-btn" id="closeModalBtn" type="button">关闭回顾</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 数据与通用工具 ================= */
+  var ORDER = ['board','sweep','mop','desks','podium','electric','desktop'];
+  var tasks = {
+    board:{
+      title:'擦黑板',short:'选板擦 · 分区擦净',
+      sub:'观察板书、选择板擦、分区擦净',
+      stageTitle:'黑板清洁区',hint:'按住黑板擦，在粉笔字上拖动；三种板擦可随时切换',
+      steps:[
+        '先观察整块黑板，确认粉笔字、线条和边角的位置。',
+        '根据字迹范围选择黑板擦：大面积用毡擦，边角细线用窄擦。',
+        '按住黑板擦在板面上拖动，实时覆盖所有粉笔痕迹。',
+        '擦除进度达到 90% 后，从上到下复查一遍，避免遗漏。',
+        '将板擦放回粉笔槽，保持槽内有秩序、无积粉。'
+      ],
+      tip:'按“从上到下、从左到右”的顺序分段擦，手腕放松、动作稍慢，既擦得干净，也减少粉笔灰扬起。',
+      guide:[
+        '今天我们先从黑板开始。先看一看板书分布，再选一把顺手的黑板擦。',
+        '按住黑板擦在字迹上拖动。大号毡擦适合大面积，窄擦适合边角，擦除进度会实时显示。',
+        '擦到 90% 以上别急着走，快速检查粉笔槽和四角，然后点右侧“完成本项”。'
+      ],
+      done:false,started:false
+    },
+    sweep:{
+      title:'扫地',short:'拖动扫帚 · 垃圾入簸箕',
+      sub:'拖动扫帚，把纸屑和灰尘集中扫入簸箕',
+      stageTitle:'地面清扫区',hint:'按住扫帚拖动靠近纸屑；也可以直接点击纸屑快速归集',
+      steps:[
+        '先观察地面，找出纸屑、铅笔屑和灰尘集中的位置。',
+        '从教室内侧向门口方向扫，避免来回踩踏已清扫区域。',
+        '按住扫帚拖动，让扫帚头靠近垃圾，把它推向右下角簸箕。',
+        '垃圾进入簸箕后计数会增加；若想快速演示，可点击单个垃圾。',
+        '8 件垃圾全部入簸箕后，倒进垃圾桶并拍净簸箕。'
+      ],
+      tip:'扫地要“轻推慢扫”，扫帚头贴地但不要抬太高；从里往外扫，垃圾不容易被鞋底带回。',
+      guide:[
+        '地面清扫要按顺序来：从教室里面往门口扫，别漏掉桌脚旁边。',
+        '按住扫帚拖动，扫帚头碰到纸屑就会把它推向簸箕。课堂演示时也可以直接点纸屑。',
+        '所有纸屑进入簸箕后，记得把簸箕里的垃圾倒掉，扫帚倒挂或靠墙放好。'
+      ],
+      done:false,started:false
+    },
+    mop:{
+      title:'拖地',short:'浸湿拖把 · 清洁污渍',
+      sub:'先浸湿拖把，再按区域拖净地面污渍',
+      stageTitle:'地面拖洗区',hint:'先点水桶浸湿拖把，再拖动拖把经过污渍；水分用完需重新浸湿',
+      steps:[
+        '扫地完成后，先检查地面是否有顽固污渍。',
+        '点击水桶，把拖把浸湿并拧到不滴水的程度。',
+        '按住拖把从远到近拖动，每经过一处污渍，地面会即时变干净；演示时也可直接点击污渍。',
+        '每清洁一处会消耗一些水分，水分用完时重新点击水桶浸湿。',
+        '6 处污渍清洁完后，把拖把冲洗晾好，地面保持通风。'
+      ],
+      tip:'拖把不是越湿越好。拧干到“不滴水但能留下浅浅水痕”最合适；拖地时退着走，避免踩到刚拖过的地面。',
+      guide:[
+        '拖地前先确认地面已经扫干净。现在点击左下角水桶，把拖把浸湿。',
+        '拖把变蓝表示湿润。按住拖把经过棕色污渍即可清洁；赶时间时也可以直接点击污渍。',
+        '水分不足就回到水桶再浸湿。全部拖净后，把拖把清洗晾干，地面才安全不滑倒。'
+      ],
+      done:false,started:false
+    },
+    desks:{
+      title:'摆桌椅',short:'拖拽归位 · 对齐虚线框',
+      sub:'拖动桌椅套装，整齐摆放到虚线定位框',
+      stageTitle:'桌椅整理区',hint:'按住课桌套装拖到虚线框内，系统会自动吸附对齐',
+      steps:[
+        '先确定桌椅排列方向：桌面向前，椅子推入桌下。',
+        '观察四个虚线定位框，它们代表整齐排列后的标准位置。',
+        '按住一套桌椅拖动，靠近虚线框后松手会自动吸附；也可先点选桌椅，再点击高亮虚线框。',
+        '四套桌椅全部归位后，站在教室前方检查横竖是否成行。',
+        '轻轻推齐椅背，过道保持通畅，方便同学进出。'
+      ],
+      tip:'对齐时先看第一套作为“基准”，后面的桌椅与它横竖成线；椅子轻推入桌下，过道宽度要能安全通行。',
+      guide:[
+        '桌椅整齐，教室看起来就会更安全。先找到第一套桌椅，把它拖到左上角的虚线框。',
+        '拖动时尽量对准虚线框中心，松手后会自动吸附；课堂演示也可先点桌椅再点高亮虚线框。',
+        '摆完后站在讲台前看一遍：横成行、竖成列，过道不被椅子挡住，才算合格。'
+      ],
+      done:false,started:false
+    },
+    podium:{
+      title:'收拾讲台',short:'分类收纳 · 台面整洁',
+      sub:'把讲台上的物品分类放回对应收纳区',
+      stageTitle:'讲台整理区',hint:'拖动物品到对应收纳区；或先点物品，再点收纳区',
+      steps:[
+        '先看清讲台上的物品：粉笔盒、教科书、教案本、教鞭和板擦。',
+        '按照“同类归位”原则，把每件物品拖到上方对应的收纳区。',
+        '放错位置时会有提示，重新选择正确区域即可。',
+        '5 件物品全部归位后，用半干抹布轻擦讲台台面。',
+        '讲台保持只留当天必需物品，方便老师上课。'
+      ],
+      tip:'粉笔盒要盖好，避免粉笔灰散落；教鞭、板擦等细长物品竖放或平放稳妥，不要伸到过道边上。',
+      guide:[
+        '讲台是老师上课的操作台，不能堆满杂物。先看物品名称，再找上方对应的收纳区。',
+        '按住物品拖到收纳区；如果课堂演示不方便拖，也可以先点物品，再点目标区域。',
+        '归位后台面只留必要物品。粉笔盒记得合盖，教鞭和板擦摆放稳妥。'
+      ],
+      done:false,started:false
+    },
+    electric:{
+      title:'检查电器',short:'逐一确认 · 全部关闭',
+      sub:'逐一检查教室电器，确认开关处于关闭状态',
+      stageTitle:'电器安全检查区',hint:'点击每台设备进行检查；开启的设备会被关闭，已关闭的设备做确认',
+      steps:[
+        '离开教室前，按固定路线检查所有电器：照明、风扇、投影、电脑、空调和音响。',
+        '点击设备卡片进行确认；如果显示“开启中”，点击后会关闭。',
+        '已经关闭的设备也要点击确认，避免只看不查。',
+        '6 台设备全部检查完毕，且“仍开启设备”为 0，才算安全检查通过。',
+        '最后轻拉门窗、确认无异常发热或异味，再锁门离开。'
+      ],
+      tip:'检查电器要按“先教学设备、后照明风扇、最后空调”的顺序，既不容易漏，也省电安全。不要用湿手触碰开关。',
+      guide:[
+        '最后一项是安全检查。电器不仅要看，还要一台一台点击确认。',
+        '红色卡片表示设备开启，点击会关闭；灰色卡片表示已经关闭，也要点击做确认。',
+        '当“已检查 6/6”且“仍开启 0”时，教室才达到离场安全标准。'
+      ],
+      done:false,started:false
+    },
+    desktop:{
+      title:'清空桌面',short:'学习用品入包 · 垃圾入桶',
+      sub:'把课桌面上的学习用品和垃圾分别归位',
+      stageTitle:'课桌整理区',hint:'拖动物品到书包或垃圾桶；或先点物品，再点目标区域',
+      steps:[
+        '先分辨桌面物品：书本、铅笔盒、水杯属于学习用品；纸屑属于垃圾。',
+        '把学习用品拖入左侧“书包 / 收纳篮”，把纸屑拖入右侧“垃圾桶”。',
+        '如果先点击物品，再点击目标区域，也能完成归类。',
+        '6 件物品全部归位后，桌面应没有残留物品和纸屑。',
+        '用干净的抹布从左向右擦一遍桌面，准备下一节课使用。'
+      ],
+      tip:'桌面只留下节课要用的课本，其他物品及时入包；纸屑不要塞进桌洞，丢进垃圾桶才能保持教室卫生。',
+      guide:[
+        '课桌是同学们学习的小阵地。先分清哪些东西要带回书包，哪些是垃圾。',
+        '按住物品拖到下方对应区域；课堂演示时，也可以先点物品再点目标区。',
+        '全部清空后，用抹布擦一遍桌面。下一节课的同学会感谢你。'
+      ],
+      done:false,started:false
+    }
+  };
+
+  var state = {
+    current:'board',guideSkipped:false,guideIndex:0,
+    board:{pct:0,eraser:'felt',initial:0,ready:false},
+    sweep:0,
+    mop:{cleaned:0,water:100,wet:false,warned:false},
+    desks:0,
+    podium:0,
+    electricChecked:0,
+    electricOn:5,
+    desktop:0
+  };
+
+  function $(id){return document.getElementById(id);}
+  function qsa(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+  function listen(el,type,fn){if(el&&el.addEventListener){el.addEventListener(type,fn,false);}}
+  function clamp(v,min,max){if(v<min){return min;}if(v>max){return max;}return v;}
+  function pad2(n){return n<10?'0'+n:''+n;}
+
+  function setClass(el,cls,on){
+    if(!el){return;}
+    if(on){if(el.className.indexOf(cls)<0){el.className=el.className+' '+cls;}}
+    else{el.className=el.className.replace(new RegExp('(^|\\s)'+cls+'(\\s|$)','g'),' ').replace(/^\s+|\s+$/g,'');}
+  }
+
+  function pointOf(e){
+    if(e.touches&&e.touches.length){return {x:e.touches[0].clientX,y:e.touches[0].clientY};}
+    if(e.changedTouches&&e.changedTouches.length){return {x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};}
+    return {x:e.clientX||0,y:e.clientY||0};
+  }
+
+  function bindPointer(el,handlers){
+    var active=false,start=null;
+    function down(e){
+      if(e.button!==undefined&&e.button!==0){return;}
+      active=true;start=pointOf(e);el._dragged=false;
+      if(handlers.down){handlers.down(start,e);}
+      if(e.preventDefault){e.preventDefault();}
+    }
+    function move(e){
+      if(!active){return;}
+      var p=pointOf(e);
+      if(Math.abs(p.x-start.x)+Math.abs(p.y-start.y)>4){el._dragged=true;}
+      if(handlers.move){handlers.move(p,e);}
+      if(e.preventDefault){e.preventDefault();}
+    }
+    function up(e){
+      if(!active){return;}
+      active=false;
+      var p=pointOf(e);
+      if(handlers.up){handlers.up(p,e);}
+      if(!el._dragged&&handlers.tap){handlers.tap(p,e);}
+    }
+    listen(el,'mousedown',down);
+    listen(document,'mousemove',move);
+    listen(document,'mouseup',up);
+    listen(el,'touchstart',down);
+    listen(document,'touchmove',move);
+    listen(document,'touchend',up);
+    listen(document,'touchcancel',up);
+  }
+
+  function centerOf(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+  function inside(el,zone){var c=centerOf(el),z=zone.getBoundingClientRect();return c.x>=z.left&&c.x<=z.right&&c.y>=z.top&&c.y<=z.bottom;}
+  function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
+  function moveSmooth(el,left,top){
+    el.style.transition='left .24s ease,top .24s ease';
+    el.style.left=left+'px';el.style.top=top+'px';
+    window.setTimeout(function(){el.style.transition='';},260);
+  }
+
+  var toastTimer=null;
+  function showToast(msg){
+    var t=$('toast');t.textContent=msg;setClass(t,'show',true);
+    if(toastTimer){window.clearTimeout(toastTimer);}
+    toastTimer=window.setTimeout(function(){setClass(t,'show',false);},2200);
+  }
+  var feedbackTimer=null;
+  function showStageFeedback(msg){
+    var f=$('stageFeedback');f.textContent=msg;setClass(f,'show',true);
+    if(feedbackTimer){window.clearTimeout(feedbackTimer);}
+    feedbackTimer=window.setTimeout(function(){setClass(f,'show',false);},2600);
+  }
+
+  /* ================= 导航、进度、引导 ================= */
+  function buildNav(){
+    var roomData=[
+      {id:'board',label:'黑板',left:'8%',top:'5%',width:'84%',height:'18%'},
+      {id:'podium',label:'讲台',left:'8%',top:'27%',width:'26%',height:'18%'},
+      {id:'desks',label:'桌椅',left:'38%',top:'27%',width:'54%',height:'18%'},
+      {id:'sweep',label:'扫地区',left:'8%',top:'52%',width:'26%',height:'18%'},
+      {id:'mop',label:'拖地区',left:'38%',top:'52%',width:'26%',height:'18%'},
+      {id:'electric',label:'电器',left:'68%',top:'52%',width:'24%',height:'18%'},
+      {id:'desktop',label:'课桌面',left:'68%',top:'27%',width:'24%',height:'18%'}
+    ];
+    var rh='',lh='',i;
+    for(i=0;i<roomData.length;i++){
+      var d=roomData[i];
+      rh+='<button type="button" class="hotspot" id="hot-'+d.id+'" data-task="'+d.id+'" style="left:'+d.left+';top:'+d.top+';width:'+d.width+';height:'+d.height+'">'+d.label+'</button>';
+      lh+='<li><button type="button" class="task-btn" id="taskBtn-'+d.id+'" data-task="'+d.id+'">'+
+          '<span class="task-num">'+pad2(i+1)+'</span>'+
+          '<span class="task-main"><b>'+tasks[d.id].title+'</b><small>'+tasks[d.id].short+'</small></span>'+
+          '<span class="task-status" id="taskStatus-'+d.id+'">待完成</span></button></li>';
+    }
+    $('roomOutline').innerHTML=rh;
+    $('taskList').innerHTML=lh;
+    qsa('[data-task]').forEach(function(el){
+      listen(el,'click',function(){showTask(el.getAttribute('data-task'));});
+    });
+  }
+
+  function showTask(id){
+    if(!tasks[id]){return;}
+    state.current=id;
+    var t=tasks[id];
+    qsa('.station-panel').forEach(function(p){setClass(p,'active',false);});
+    setClass($('panel-'+id),'active',true);
+    qsa('.task-btn').forEach(function(b){setClass(b,'active',b.getAttribute('data-task')===id);});
+    qsa('.hotspot').forEach(function(b){setClass(b,'active',b.getAttribute('data-task')===id);});
+    $('sceneTitle').textContent=t.title;
+    $('sceneSub').textContent=t.sub;
+    $('stageTitle').textContent=t.stageTitle;
+    $('stageHint').textContent=t.hint;
+    var html='';
+    for(var i=0;i<t.steps.length;i++){html+='<li>'+t.steps[i]+'</li>';}
+    $('detailSteps').innerHTML=html;
+    $('tipText').textContent=t.tip;
+    setClass($('taskBadge'),'green',t.done);
+    $('taskBadge').textContent=t.done?'已完成':'进行中';
+    updateStatusPanel();
+    updateFinishButton();
+    if(!state.guideSkipped){state.guideIndex=0;renderGuide();setClass($('guideBox'),'show',true);$('guideBox').style.display='flex';}
+  }
+
+  function markStarted(id){
+    if(!tasks[id].started){tasks[id].started=true;updateTaskStatus(id);updateStatusPanel();}
+  }
+
+  function updateTaskStatus(id){
+    var btn=$('taskBtn-'+id),hot=$('hot-'+id),s=$('taskStatus-'+id);
+    if(!btn||!hot||!s){return;}
+    setClass(btn,'done',tasks[id].done);
+    setClass(hot,'done',tasks[id].done);
+    s.textContent=tasks[id].done?'已完成':(tasks[id].started?'进行中':'待完成');
+  }
+
+  function updateGlobal(){
+    var done=0,i;
+    for(i=0;i<ORDER.length;i++){
+      if(tasks[ORDER[i]].done){done++;}
+      updateTaskStatus(ORDER[i]);
+    }
+    $('progressText').textContent=done+'/7';
+    $('progressFill').style.width=(done/7*100)+'%';
+    setClass($('taskBadge'),'green',tasks[state.current].done);
+    $('taskBadge').textContent=tasks[state.current].done?'已完成':'进行中';
+  }
+
+  function statusText(id){
+    if(id==='board'){return '已擦除 '+state.board.pct+'%（目标 90%）';}
+    if(id==='sweep'){return '已扫入 '+state.sweep+'/8 件垃圾';}
+    if(id==='mop'){return '已清洁 '+state.mop.cleaned+'/6 处 · 水分 '+state.mop.water+'%';}
+    if(id==='desks'){return '已归位 '+state.desks+'/4 套桌椅';}
+    if(id==='podium'){return '已收纳 '+state.podium+'/5 件物品';}
+    if(id==='electric'){return '已检查 '+state.electricChecked+'/6 台 · 待关 '+state.electricOn+' 台';}
+    if(id==='desktop'){return '已清空 '+state.desktop+'/6 件物品';}
+    return '';
+  }
+
+  function updateStatusPanel(){
+    var id=state.current,t=tasks[id];
+    $('statusText').textContent=statusText(id);
+    $('statusDetail').textContent=t.done?'本项已达标并完成确认。':(t.started?'操作进行中，请按提示继续。':'尚未开始，点击画面或按引导操作。');
+  }
+
+  function readyHint(id){
+    if(id==='board'){return '擦除达 90% 后可完成';}
+    if(id==='sweep'){return '垃圾全部入簸箕后可完成';}
+    if(id==='mop'){return '6 处污渍清洁后可完成';}
+    if(id==='desks'){return '4 套桌椅归位后可完成';}
+    if(id==='podium'){return '5 件物品归位后可完成';}
+    if(id==='electric'){return '检查 6 台且全部关闭后可完成';}
+    if(id==='desktop'){return '6 件物品清空后可完成';}
+    return '尚未达到完成条件';
+  }
+
+  function isReady(id){
+    if(id==='board'){return state.board.pct>=90;}
+    if(id==='sweep'){return state.sweep>=8;}
+    if(id==='mop'){return state.mop.cleaned>=6;}
+    if(id==='desks'){return state.desks>=4;}
+    if(id==='podium'){return state.podium>=5;}
+    if(id==='electric'){return state.electricChecked>=6&&state.electricOn===0;}
+    if(id==='desktop'){return state.desktop>=6;}
+    return false;
+  }
+
+  function updateFinishButton(){
+    var id=state.current,btn=$('finishBtn');
+    if(tasks[id].done){btn.disabled=true;btn.textContent='本项已完成';}
+    else if(isReady(id)){btn.disabled=false;btn.textContent='完成本项 ✓';}
+    else{btn.disabled=true;btn.textContent=readyHint(id);}
+  }
+
+  function completeTask(id){
+    if(!id||tasks[id].done){return;}
+    tasks[id].done=true;tasks[id].started=true;
+    updateGlobal();updateStatusPanel();updateFinishButton();
+    showToast(tasks[id].title+'任务完成！');
+    showStageFeedback('✔ '+tasks[id].title+'已达标，继续保持！');
+    var all=true,i;
+    for(i=0;i<ORDER.length;i++){if(!tasks[ORDER[i]].done){all=false;}}
+    if(all){window.setTimeout(showFinalModal,520);}
+  }
+
+  function renderGuide(){
+    var lines=tasks[state.current].guide;
+    if(state.guideIndex<0){state.guideIndex=0;}
+    if(state.guideIndex>lines.length-1){state.guideIndex=lines.length-1;}
+    $('guideText').textContent=lines[state.guideIndex];
+    $('guideCount').textContent=(state.guideIndex+1)+'/'+lines.length;
+  }
+
+  function skipGuide(){
+    state.guideSkipped=true;
+    $('guideBox').style.display='none';
+    showToast('已跳过对话引导，可直接操作');
+  }
+
+  function replayGuide(){
+    state.guideSkipped=false;state.guideIndex=0;renderGuide();
+    $('guideBox').style.display='flex';
+    showToast('对话引导已重新开启');
+  }
+
+  /* ================= 场景一：擦黑板 ================= */
+  var boardCanvas=null,boardCtx=null,boardLast=null,lastBoardCheck=0;
+
+  function countChalkPixels(){
+    if(!boardCtx){return 0;}
+    var data=boardCtx.getImageData(0,0,boardCanvas.width,boardCanvas.height).data;
+    var n=0;
+    for(var i=3;i<data.length;i+=16){if(data[i]>24){n++;}}
+    return n;
+  }
+
+  function drawBoardContent(){
+    var c=boardCtx,w=boardCanvas.width,h=boardCanvas.height;
+    c.globalCompositeOperation='source-over';
+    c.clearRect(0,0,w,h);
+    c.save();
+    c.fillStyle='rgba(255,255,255,.94)';
+    c.shadowColor='rgba(255,255,255,.42)';c.shadowBlur=2;
+    c.font='bold 54px "Microsoft YaHei",Arial';
+    c.fillText('今天值日：第 3 组',52,82);
+    c.font='32px "Microsoft YaHei",Arial';
+    c.fillText('1. 擦黑板    2. 扫地拖地',62,152);
+    c.fillText('3. 摆桌椅    4. 关闭电器',62,207);
+    c.strokeStyle='rgba(255,255,255,.88)';c.lineWidth=6;
+    c.beginPath();c.moveTo(58,228);c.lineTo(360,228);c.stroke();
+    c.font='bold 50px "Microsoft YaHei",Arial';
+    c.fillText('劳动最光荣',410,286);
+    c.font='24px "Microsoft YaHei",Arial';
+    c.fillText('整齐 · 干净 · 安全',425,340);
+    c.restore();
+    for(var i=0;i<210;i++){
+      var x=(i*97)%w,y=45+((i*53)%315);
+      c.fillStyle='rgba(255,255,255,'+(0.10+(i%6)*0.05)+')';
+      c.fillRect(x,y,2+(i%3),2+(i%2));
+    }
+    state.board.initial=countChalkPixels();
+    state.board.pct=0;state.board.ready=false;
+    updateBoardMeter();
+  }
+
+  function eraseAt(x,y){
+    var er=state.board.eraser,c=boardCtx;
+    c.save();c.globalCompositeOperation='destination-out';
+    if(er==='felt'){
+      var g=c.createRadialGradient(x,y,2,x,y,46);
+      g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,.98)');g.addColorStop(1,'rgba(0,0,0,0)');
+      c.fillStyle=g;c.beginPath();c.arc(x,y,46,0,Math.PI*2);c.fill();
+    }else if(er==='sponge'){
+      c.fillStyle='rgba(0,0,0,.95)';
+      var dots=[[-18,-10],[-5,-16],[10,-8],[20,6],[4,14],[-13,10],[0,0]];
+      for(var i=0;i<dots.length;i++){c.beginPath();c.arc(x+dots[i][0],y+dots[i][1],11,0,Math.PI*2);c.fill();}
+    }else{
+      c.fillStyle='rgba(0,0,0,1)';c.beginPath();c.arc(x,y,18,0,Math.PI*2);c.fill();
+    }
+    c.restore();
+  }
+
+  function canvasPoint(p){
+    var r=boardCanvas.getBoundingClientRect();
+    return {x:(p.x-r.left)*boardCanvas.width/r.width,y:(p.y-r.top)*boardCanvas.height/r.height};
+  }
+
+  function updateCursor(p){
+    var r=boardCanvas.getBoundingClientRect(),cursor=$('eraserCursor');
+    if(p.x<r.left||p.x>r.right||p.y<r.top||p.y>r.bottom){cursor.style.display='none';return;}
+    cursor.style.display='block';
+    cursor.style.left=((p.x-r.left)/r.width*100)+'%';
+    cursor.style.top=((p.y-r.top)/r.height*100)+'%';
+  }
+
+  function setEraser(type,silent){
+    state.board.eraser=type;
+    qsa('.eraser-btn').forEach(function(b){setClass(b,'selected',b.getAttribute('data-eraser')===type);});
+    var cursor=$('eraserCursor');
+    cursor.className='eraser-cursor'+(type==='felt'?'':(' '+type));
+    if(type==='felt'){cursor.style.width='66px';cursor.style.height='38px';}
+    else if(type==='sponge'){cursor.style.width='48px';cursor.style.height='38px';}
+    else{cursor.style.width='32px';cursor.style.height='24px';}
+    if(!silent){markStarted('board');}
+  }
+
+  function updateBoardMeter(){
+    $('boardPercent').textContent=state.board.pct+'%';
+    $('boardBarFill').style.width=state.board.pct+'%';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  function updateBoardProgress(){
+    if(!state.board.initial){return;}
+    var current=countChalkPixels();
+    var pct=Math.round((1-current/state.board.initial)*100);
+    pct=clamp(pct,0,100);
+    var wasReady=state.board.ready;
+    state.board.pct=pct;
+    state.board.ready=(pct>=90);
+    updateBoardMeter();
+    if(!wasReady&&state.board.ready){showStageFeedback('黑板主线迹已擦净，记得检查四角和粉笔槽。');}
+  }
+
+  function initBoard(){
+    boardCanvas=$('boardCanvas');boardCtx=boardCanvas.getContext('2d');
+    drawBoardContent();setEraser('felt',true);
+    qsa('.eraser-btn').forEach(function(b){
+      listen(b,'click',function(){setEraser(b.getAttribute('data-eraser'));});
+    });
+    listen($('boardRedraw'),'click',function(){
+      if(tasks.board.done){tasks.board.done=false;updateGlobal();}
+      drawBoardContent();showStageFeedback('已重新布字，可练习不同板擦。');
+    });
+    bindPointer(boardCanvas,{
+      down:function(p){
+        boardLast=canvasPoint(p);eraseAt(boardLast.x,boardLast.y);updateCursor(p);markStarted('board');
+      },
+      move:function(p){
+        var cp=canvasPoint(p);
+        if(boardLast){
+          var d=dist(cp,boardLast),steps=Math.max(1,Math.ceil(d/9)),i;
+          for(i=1;i<=steps;i++){
+            var t=i/steps;
+            eraseAt(boardLast.x+(cp.x-boardLast.x)*t,boardLast.y+(cp.y-boardLast.y)*t);
+          }
+        }else{eraseAt(cp.x,cp.y);}
+        boardLast=cp;updateCursor(p);
+        var now=new Date().getTime();
+        if(now-lastBoardCheck>120){lastBoardCheck=now;updateBoardProgress();}
+      },
+      up:function(){boardLast=null;$('eraserCursor').style.display='none';updateBoardProgress();}
+    });
+    listen(boardCanvas,'mouseleave',function(){$('eraserCursor').style.display='none';});
+  }
+
+  /* ================= 场景二：扫地 ================= */
+  var debrisData=[
+    {left:'19%',top:'31%',label:'纸屑'},
+    {left:'34%',top:'22%',label:'铅笔屑'},
+    {left:'48%',top:'36%',label:'纸片'},
+    {left:'62%',top:'23%',label:'灰尘'},
+    {left:'27%',top:'58%',label:'纸屑'},
+    {left:'44%',top:'65%',label:'包装纸'},
+    {left:'57%',top:'52%',label:'粉笔头'},
+    {left:'69%',top:'38%',label:'小纸团'}
+  ];
+
+  function buildDebris(){
+    var html='',i;
+    for(i=0;i<debrisData.length;i++){
+      html+='<div class="debris" data-index="'+i+'" style="left:'+debrisData[i].left+';top:'+debrisData[i].top+'">'+debrisData[i].label+'</div>';
+    }
+    $('debrisLayer').innerHTML=html;
+    qsa('.debris',$('debrisLayer')).forEach(function(el){
+      bindPointer(el,{
+        tap:function(){collectDebris(el);}
+      });
+    });
+  }
+
+  function collectDebris(el){
+    if(!el||setClassHas(el,'collected')){return;}
+    setClass(el,'collected',true);
+    state.sweep++;
+    markStarted('sweep');
+    $('sweepChip').textContent='已扫入 '+state.sweep+'/8';
+    $('sweepBar').style.width=(state.sweep/8*100)+'%';
+    updateStatusPanel();updateFinishButton();
+    if(state.sweep===8){showStageFeedback('垃圾已全部入簸箕，下一步倒进垃圾桶！');}
+  }
+
+  function setClassHas(el,cls){return el&&el.className.indexOf(cls)>=0;}
+
+  function sweepPush(dx,dy){
+    var stage=$('sweepStage'),bin=$('sweepBin'),head=centerOf($('broom'));
+    head.y=$('broom').getBoundingClientRect().bottom-12;
+    qsa('.debris:not(.collected)',$('debrisLayer')).forEach(function(item){
+      var c=centerOf(item);
+      if(dist(c,head)<72){
+        var nx=item.offsetLeft+dx*1.25,ny=item.offsetTop+dy*1.25;
+        if(Math.abs(dx)+Math.abs(dy)<1){
+          var b=centerOf(bin);nx+=(b.x-c.x)*0.025;ny+=(b.y-c.y)*0.025;
+        }
+        item.style.left=clamp(nx,0,stage.clientWidth-item.offsetWidth)+'px';
+        item.style.top=clamp(ny,0,stage.clientHeight-item.offsetHeight)+'px';
+        if(inside(item,bin)){collectDebris(item);}
+      }
+    });
+  }
+
+  function resetBroom(){
+    var b=$('broom');b.style.left='11%';b.style.top='22%';
+    state.sweep=0;buildDebris();
+    $('sweepChip').textContent='已扫入 0/8';
+    $('sweepBar').style.width='0%';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  function initSweep(){
+    buildDebris();
+    var broom=$('broom'),start=null,origin={x:0,y:0};
+    bindPointer(broom,{
+      down:function(p,ev){
+        start=p;origin.x=broom.offsetLeft;origin.y=broom.offsetTop;
+        markStarted('sweep');
+      },
+      move:function(p){
+        var stage=$('sweepStage');
+        var nl=clamp(origin.x+(p.x-start.x),0,stage.clientWidth-broom.offsetWidth);
+        var nt=clamp(origin.y+(p.y-start.y),0,stage.clientHeight-broom.offsetHeight);
+        var dx=nl-broom.offsetLeft,dy=nt-broom.offsetTop;
+        broom.style.left=nl+'px';broom.style.top=nt+'px';
+        sweepPush(dx,dy);
+      },
+      tap:function(){showStageFeedback('按住扫帚拖动，靠近纸屑即可清扫。');}
+    });
+  }
+
+  /* ================= 场景三：拖地 ================= */
+  var stainData=[
+    {left:'23%',top:'24%',label:'污渍'},
+    {left:'43%',top:'20%',label:'脚印'},
+    {left:'62%',top:'27%',label:'泥点'},
+    {left:'31%',top:'48%',label:'水渍'},
+    {left:'52%',top:'56%',label:'污渍'},
+    {left:'72%',top:'51%',label:'脚印'}
+  ];
+
+  function buildStains(){
+    var html='',i;
+    for(i=0;i<stainData.length;i++){
+      html+='<div class="stain" data-index="'+i+'" style="left:'+stainData[i].left+';top:'+stainData[i].top+'">'+stainData[i].label+'</div>';
+    }
+    $('stainLayer').innerHTML=html;
+    qsa('.stain',$('stainLayer')).forEach(function(el){
+      bindPointer(el,{
+        tap:function(){
+          if(!state.mop.wet||state.mop.water<=0){showToast('拖把还是干的，请先点击水桶浸湿。');return;}
+          cleanStain(el);
+        }
+      });
+    });
+  }
+
+  function updateMopStatus(){
+    $('mopBucket').className='bucket'+(state.mop.wet?' dipped':'');
+    $('mopBucket').innerHTML=state.mop.wet?'已浸湿<br>点击可重浸':'点击浸湿<br>拖把';
+    $('mop').className='floor-tool mop'+(state.mop.wet?' wet':'');
+    $('mopChip').textContent='水 '+state.mop.water+'% · 已清洁 '+state.mop.cleaned+'/6';
+    $('waterBar').style.width=state.mop.water+'%';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  function dipMop(){
+    state.mop.water=100;state.mop.wet=true;state.mop.warned=false;
+    updateMopStatus();markStarted('mop');
+    showToast('拖把已浸湿并拧干，可以开始拖地。');
+  }
+
+  function cleanStain(el){
+    if(!el||setClassHas(el,'cleaned')){return;}
+    setClass(el,'cleaned',true);
+    state.mop.cleaned++;
+    state.mop.water=Math.max(0,state.mop.water-18);
+    if(state.mop.water===0){state.mop.wet=false;}
+    updateMopStatus();
+    if(state.mop.cleaned===6){showStageFeedback('污渍全部清洁完成，记得清洗晾干拖把。');}
+    else if(!state.mop.wet){showToast('拖把水分用完，请再次点击水桶浸湿。');}
+  }
+
+  function mopCleanAt(){
+    var stage=$('mopStage'),head=centerOf($('mop'));
+    head.y=$('mop').getBoundingClientRect().bottom-10;
+    qsa('.stain:not(.cleaned)',$('stainLayer')).forEach(function(item){
+      if(dist(centerOf(item),head)<68){cleanStain(item);}
+    });
+  }
+
+  function resetMop(){
+    state.mop.cleaned=0;state.mop.water=100;state.mop.wet=false;state.mop.warned=false;
+    buildStains();
+    $('mop').style.left='13%';$('mop').style.top='20%';
+    updateMopStatus();
+  }
+
+  function initMop(){
+    buildStains();updateMopStatus();
+    listen($('mopBucket'),'click',dipMop);
+    var m=$('mop'),start=null,origin={x:0,y:0};
+    bindPointer(m,{
+      down:function(p){
+        start=p;origin.x=m.offsetLeft;origin.y=m.offsetTop;
+        if(!state.mop.wet&&!state.mop.warned){state.mop.warned=true;showToast('拖把还是干的，请先点击水桶浸湿。');}
+      },
+      move:function(p){
+        var stage=$('mopStage');
+        m.style.left=clamp(origin.x+(p.x-start.x),0,stage.clientWidth-m.offsetWidth)+'px';
+        m.style.top=clamp(origin.y+(p.y-start.y),0,stage.clientHeight-m.offsetHeight)+'px';
+        if(state.mop.wet&&state.mop.water>0){mopCleanAt();}
+      },
+      tap:function(){showStageFeedback(state.mop.wet?'拖动湿润拖把经过污渍即可清洁。':'先点击水桶浸湿拖把吧。');}
+    });
+  }
+
+  /* ================= 场景四：摆桌椅 ================= */
+  var deskSlots=[
+    {left:'6%',top:'12%'},{left:'39%',top:'12%'},{left:'6%',top:'56%'},{left:'39%',top:'56%'}
+  ];
+  var deskStarts=[
+    {left:'72%',top:'10%'},{left:'72%',top:'30%'},{left:'72%',top:'50%'},{left:'72%',top:'70%'}
+  ];
+  var selectedDesk=null;
+
+  function buildDesks(){
+    var sh='',dh='',i;
+    for(i=0;i<4;i++){
+      sh+='<div class="slot" data-slot="'+i+'" style="left:'+deskSlots[i].left+';top:'+deskSlots[i].top+'">标准位置 '+(i+1)+'</div>';
+      dh+='<div class="desk-set" data-index="'+i+'" style="left:'+deskStarts[i].left+';top:'+deskStarts[i].top+'">'+
+          '<div class="desk-top">课桌 '+(i+1)+'</div><div class="chair">椅</div></div>';
+    }
+    $('slotLayer').innerHTML=sh;
+    $('deskLayer').innerHTML=dh;
+    selectedDesk=null;
+    qsa('.slot',$('slotLayer')).forEach(function(s){
+      listen(s,'click',function(){
+        if(selectedDesk&&!setClassHas(selectedDesk,'placed')){placeDesk(selectedDesk,s);}
+        else{showStageFeedback('先点选一套桌椅，再点击虚线框；也可以直接拖动。');}
+      });
+    });
+    qsa('.desk-set',$('deskLayer')).forEach(function(el){bindDesk(el);});
+  }
+
+  function nearestSlot(el){
+    var c=centerOf(el),best=null,bestD=9999;
+    qsa('.slot:not(.filled)',$('slotLayer')).forEach(function(s){
+      var d=dist(c,centerOf(s));
+      if(d<bestD){bestD=d;best=s;}
+    });
+    return {slot:best,d:bestD};
+  }
+
+  function placeDesk(el,s){
+    if(setClassHas(el,'placed')){return;}
+    if(setClassHas(s,'filled')){showToast('该位置已占用，请选择空位。');return;}
+    moveSmooth(el,s.offsetLeft+(s.offsetWidth-el.offsetWidth)/2,s.offsetTop+(s.offsetHeight-el.offsetHeight)/2);
+    setClass(s,'filled',true);setClass(el,'placed',true);setClass(el,'selected',false);
+    qsa('.slot',$('slotLayer')).forEach(function(o){setClass(o,'selectable',false);});
+    s.textContent='已对齐 ✓';
+    selectedDesk=null;
+    state.desks++;
+    $('deskChip').textContent='已归位 '+state.desks+'/4 套';
+    markStarted('desks');updateStatusPanel();updateFinishButton();
+    if(state.desks===4){showStageFeedback('四套桌椅已横成行、竖成列。');}
+  }
+
+  function bindDesk(el){
+    var start=null,origin={x:0,y:0};
+    bindPointer(el,{
+      down:function(p){
+        if(setClassHas(el,'placed')){return;}
+        start=p;origin.x=el.offsetLeft;origin.y=el.offsetTop;markStarted('desks');
+      },
+      move:function(p){
+        if(setClassHas(el,'placed')){return;}
+        var stage=$('deskStage');
+        el.style.left=clamp(origin.x+(p.x-start.x),0,stage.clientWidth-el.offsetWidth)+'px';
+        el.style.top=clamp(origin.y+(p.y-start.y),0,stage.clientHeight-el.offsetHeight)+'px';
+      },
+      up:function(){
+        if(setClassHas(el,'placed')||!el._dragged){return;}
+        var res=nearestSlot(el);
+        if(res.slot&&res.d<105){placeDesk(el,res.slot);}
+        else{
+          moveSmooth(el,origin.x,origin.y);
+          showToast('请拖到虚线定位框附近再松手。');
+        }
+      },
+      tap:function(){
+        if(setClassHas(el,'placed')){return;}
+        qsa('.desk-set',$('deskLayer')).forEach(function(o){setClass(o,'selected',false);});
+        selectedDesk=el;setClass(el,'selected',true);
+        qsa('.slot:not(.filled)',$('slotLayer')).forEach(function(s){setClass(s,'selectable',true);});
+        showStageFeedback('已选中这套桌椅，请点击高亮的虚线框完成归位。');
+      }
+    });
+  }
+
+  function resetDesks(){
+    state.desks=0;selectedDesk=null;buildDesks();
+    $('deskChip').textContent='已归位 0/4 套';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  /* ================= 场景五：收拾讲台 ================= */
+  var podiumZones=[
+    {kind:'chalk',label:'粉笔收纳格',left:'4%',width:'16%'},
+    {kind:'book',label:'书本区',left:'23%',width:'16%'},
+    {kind:'note',label:'教案资料区',left:'42%',width:'16%'},
+    {kind:'pointer',label:'教具筒',left:'61%',width:'16%'},
+    {kind:'eraser',label:'板擦托盘',left:'80%',width:'16%'}
+  ];
+  var podiumItems=[
+    {kind:'chalk',label:'粉笔盒',left:'13%',top:'54%'},
+    {kind:'book',label:'教科书',left:'32%',top:'58%'},
+    {kind:'note',label:'教案本',left:'51%',top:'54%'},
+    {kind:'pointer',label:'教鞭',left:'13%',top:'71%'},
+    {kind:'eraser',label:'板擦',left:'51%',top:'71%'}
+  ];
+  var selectedPodium=null;
+
+  function clearPodiumHints(){
+    qsa('.storage-zone',$('podiumZoneLayer')).forEach(function(z){setClass(z,'target',false);});
+  }
+  function showPodiumHints(kind){
+    clearPodiumHints();
+    qsa('.storage-zone',$('podiumZoneLayer')).forEach(function(z){
+      if(z.getAttribute('data-kind')===kind){setClass(z,'target',true);}
+    });
+  }
+
+  function buildPodium(){
+    var zh='',ih='',i;
+    for(i=0;i<podiumZones.length;i++){
+      var z=podiumZones[i];
+      zh+='<div class="storage-zone" data-kind="'+z.kind+'" style="left:'+z.left+';width:'+z.width+'">'+z.label+'</div>';
+    }
+    for(i=0;i<podiumItems.length;i++){
+      var it=podiumItems[i];
+      ih+='<div class="podium-item" data-kind="'+it.kind+'" data-label="'+it.label+'" style="left:'+it.left+';top:'+it.top+'">'+it.label+'</div>';
+    }
+    $('podiumZoneLayer').innerHTML=zh;
+    $('podiumItemLayer').innerHTML=ih;
+    qsa('.storage-zone',$('podiumZoneLayer')).forEach(function(zone){
+      listen(zone,'click',function(){
+        if(selectedPodium){tryPlacePodium(selectedPodium,zone);}
+        else{showStageFeedback('先选中或拖动一件讲台物品。');}
+      });
+    });
+    qsa('.podium-item',$('podiumItemLayer')).forEach(function(el){bindPodiumItem(el);});
+  }
+
+  function tryPlacePodium(el,zone,origin){
+    if(setClassHas(el,'placed')){return;}
+    if(el.getAttribute('data-kind')===zone.getAttribute('data-kind')){
+      setClass(el,'selected',false);setClass(el,'placed',true);
+      clearPodiumHints();selectedPodium=null;
+      state.podium++;
+      $('podiumChip').textContent='已收纳 '+state.podium+'/5 件';
+      markStarted('podium');updateStatusPanel();updateFinishButton();
+      showToast(el.getAttribute('data-label')+'归位成功。');
+      if(state.podium===5){showStageFeedback('讲台台面已经整洁，记得轻擦台面。');}
+    }else{
+      setClass(zone,'shake',true);
+      window.setTimeout(function(){setClass(zone,'shake',false);},380);
+      if(origin){moveSmooth(el,origin.x,origin.y);}
+      showToast('分类不对，请看清物品名称再归位。');
+    }
+  }
+
+  function bindPodiumItem(el){
+    var start=null,origin={x:0,y:0};
+    bindPointer(el,{
+      down:function(p){
+        if(setClassHas(el,'placed')){return;}
+        start=p;origin.x=el.offsetLeft;origin.y=el.offsetTop;markStarted('podium');
+      },
+      move:function(p){
+        if(setClassHas(el,'placed')){return;}
+        var stage=$('podiumStage');
+        el.style.left=clamp(origin.x+(p.x-start.x),0,stage.clientWidth-el.offsetWidth)+'px';
+        el.style.top=clamp(origin.y+(p.y-start.y),0,stage.clientHeight-el.offsetHeight)+'px';
+      },
+      up:function(){
+        if(setClassHas(el,'placed')){return;}
+        if(el._dragged){
+          var target=null;
+          qsa('.storage-zone',$('podiumZoneLayer')).forEach(function(z){if(inside(el,z)){target=z;}});
+          if(target){tryPlacePodium(el,target,origin);}
+          else{moveSmooth(el,origin.x,origin.y);}
+        }
+      },
+      tap:function(){
+        qsa('.podium-item',$('podiumItemLayer')).forEach(function(o){setClass(o,'selected',false);});
+        selectedPodium=el;setClass(el,'selected',true);
+        showPodiumHints(el.getAttribute('data-kind'));
+        showStageFeedback('已选中“'+el.getAttribute('data-label')+'”，高亮区域就是正确收纳位置。');
+      }
+    });
+  }
+
+  function resetPodium(){
+    state.podium=0;selectedPodium=null;clearPodiumHints();buildPodium();
+    $('podiumChip').textContent='已收纳 0/5 件';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  /* ================= 场景六：检查电器 ================= */
+  var deviceData=[
+    {id:'light',name:'教室灯',icon:'灯',initial:'on'},
+    {id:'fan',name:'吊扇',icon:'风',initial:'on'},
+    {id:'projector',name:'投影仪',icon:'投',initial:'on'},
+    {id:'computer',name:'电脑',icon:'电',initial:'on'},
+    {id:'ac',name:'空调',icon:'空',initial:'off'},
+    {id:'audio',name:'音响',icon:'音',initial:'on'}
+  ];
+
+  function buildElectric(){
+    var html='',i;
+    state.electricChecked=0;state.electricOn=0;
+    for(i=0;i<deviceData.length;i++){
+      var d=deviceData[i];
+      if(d.initial==='on'){state.electricOn++;}
+      html+='<button type="button" class="device '+d.initial+'" data-id="'+d.id+'" data-state="'+d.initial+'">'+
+            '<span class="device-order">'+(i+1)+'</span>'+
+            '<span class="device-icon">'+d.icon+'</span>'+
+            '<span><span class="device-name">'+d.name+'</span>'+
+            '<span class="device-state">'+(d.initial==='on'?'开启中 · 待关闭':'已关闭 · 待确认')+'</span></span></button>';
+    }
+    $('deviceGrid').innerHTML=html;
+    qsa('.device',$('deviceGrid')).forEach(function(btn){
+      listen(btn,'click',function(){inspectDevice(btn);});
+    });
+    updateElectricStatus();
+  }
+
+  function inspectDevice(btn){
+    if(setClassHas(btn,'checked')){return;}
+    var name=btn.querySelector('.device-name').textContent;
+    setClass(btn,'checked',true);
+    setClass(btn,'on',false);setClass(btn,'off',false);
+    if(btn.getAttribute('data-state')==='on'){
+      btn.setAttribute('data-state','off');
+      btn.querySelector('.device-state').textContent='已关闭 · 检查通过';
+      state.electricOn--;
+      showToast(name+'已关闭。');
+    }else{
+      btn.querySelector('.device-state').textContent='已确认关闭 · 检查通过';
+      showToast(name+'原本已关闭，确认通过。');
+    }
+    state.electricChecked++;
+    markStarted('electric');
+    updateElectricStatus();
+  }
+
+  function updateElectricStatus(){
+    $('electricCheckedText').textContent=state.electricChecked+'/6';
+    $('electricOnText').textContent=state.electricOn+'';
+    var done=state.electricChecked>=6&&state.electricOn===0;
+    $('electricResultText').textContent=done?'安全通过':(state.electricOn===0?'待复查':'检查中');
+    $('electricBar').style.width=(state.electricChecked/6*100)+'%';
+    updateStatusPanel();updateFinishButton();
+    if(done){showStageFeedback('6 台电器已全部确认关闭，离场安全检查通过。');}
+  }
+
+  /* ================= 场景七：清空桌面 ================= */
+  var deskItems=[
+    {label:'语文书',dest:'bag',left:'12%',top:'33%'},
+    {label:'铅笔盒',dest:'bag',left:'32%',top:'46%'},
+    {label:'水杯',dest:'bag',left:'53%',top:'33%'},
+    {label:'纸屑',dest:'bin',left:'72%',top:'42%'},
+    {label:'练习本',dest:'bag',left:'20%',top:'62%'},
+    {label:'废纸条',dest:'bin',left:'62%',top:'63%'}
+  ];
+  var selectedDeskItem=null;
+
+  function clearDeskHints(){
+    qsa('.drop-zone').forEach(function(z){setClass(z,'target',false);});
+  }
+  function showDeskHints(dest){
+    clearDeskHints();
+    var zone=$(dest==='bin'?'deskBin':'deskBag');
+    if(zone){setClass(zone,'target',true);}
+  }
+
+  function buildDesktop(){
+    var html='',i;
+    for(i=0;i<deskItems.length;i++){
+      var d=deskItems[i];
+      html+='<div class="desk-item '+(d.dest==='bin'?'to-bin':'')+'" data-dest="'+d.dest+'" data-label="'+d.label+'" style="left:'+d.left+';top:'+d.top+'">'+d.label+'</div>';
+    }
+    $('deskItemLayer').innerHTML=html;
+    qsa('.desk-item',$('deskItemLayer')).forEach(function(el){bindDeskItem(el);});
+    qsa('.drop-zone').forEach(function(zone){
+      listen(zone,'click',function(){
+        if(selectedDeskItem){tryPlaceDeskItem(selectedDeskItem,zone);}
+        else{showStageFeedback('先选中或拖动一件桌面物品。');}
+      });
+    });
+  }
+
+  function tryPlaceDeskItem(el,zone,origin){
+    if(setClassHas(el,'placed')){return;}
+    var need=zone.id==='deskBin'?'bin':'bag';
+    if(el.getAttribute('data-dest')===need){
+      setClass(el,'selected',false);setClass(el,'placed',true);
+      clearDeskHints();selectedDeskItem=null;state.desktop++;
+      $('desktopChip').textContent='已清空 '+state.desktop+'/6 件';
+      $('desktopBar').style.width=(state.desktop/6*100)+'%';
+      markStarted('desktop');updateStatusPanel();updateFinishButton();
+      showToast(el.getAttribute('data-label')+'已归位。');
+      if(state.desktop===6){showStageFeedback('桌面已清空，再用抹布擦一遍就更完美了。');}
+    }else{
+      setClass(zone,'shake',true);
+      window.setTimeout(function(){setClass(zone,'shake',false);},380);
+      if(origin){moveSmooth(el,origin.x,origin.y);}
+      showToast(need==='bin'?'纸屑等垃圾应放入垃圾桶。':'学习用品应放入书包或收纳篮。');
+    }
+  }
+
+  function bindDeskItem(el){
+    var start=null,origin={x:0,y:0};
+    bindPointer(el,{
+      down:function(p){
+        if(setClassHas(el,'placed')){return;}
+        start=p;origin.x=el.offsetLeft;origin.y=el.offsetTop;markStarted('desktop');
+      },
+      move:function(p){
+        if(setClassHas(el,'placed')){return;}
+        var stage=$('desktopStage');
+        el.style.left=clamp(origin.x+(p.x-start.x),0,stage.clientWidth-el.offsetWidth)+'px';
+        el.style.top=clamp(origin.y+(p.y-start.y),0,stage.clientHeight-el.offsetHeight)+'px';
+      },
+      up:function(){
+        if(setClassHas(el,'placed')){return;}
+        if(el._dragged){
+          var target=null,zones=qsa('.drop-zone');
+          for(var i=0;i<zones.length;i++){if(inside(el,zones[i])){target=zones[i];}}
+          if(target){tryPlaceDeskItem(el,target,origin);}
+          else{moveSmooth(el,origin.x,origin.y);}
+        }
+      },
+      tap:function(){
+        qsa('.desk-item',$('deskItemLayer')).forEach(function(o){setClass(o,'selected',false);});
+        selectedDeskItem=el;setClass(el,'selected',true);
+        showDeskHints(el.getAttribute('data-dest'));
+        showStageFeedback('已选中“'+el.getAttribute('data-label')+'”，高亮区域就是正确投放位置。');
+      }
+    });
+  }
+
+  function resetDesktop(){
+    state.desktop=0;selectedDeskItem=null;clearDeskHints();buildDesktop();
+    $('desktopChip').textContent='已清空 0/6 件';
+    $('desktopBar').style.width='0%';
+    updateStatusPanel();updateFinishButton();
+  }
+
+  /* ================= 全部完成与重置 ================= */
+  function launchConfetti(){
+    var colors=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#14b8a6'],i;
+    for(i=0;i<42;i++){
+      (function(n){
+        var d=document.createElement('div');
+        d.className='confetti';
+        d.style.left=(Math.random()*96)+'%';
+        d.style.background=colors[n%colors.length];
+        d.style.animationDelay=(Math.random()*0.7)+'s';
+        d.style.webkitAnimationDelay=(Math.random()*0.7)+'s';
+        document.body.appendChild(d);
+        window.setTimeout(function(){if(d.parentNode){d.parentNode.removeChild(d);}},3600);
+      })(i);
+    }
+  }
+
+  function showFinalModal(){
+    var html='',i;
+    for(i=0;i<ORDER.length;i++){html+='<div class="summary-item done">✓ '+tasks[ORDER[i]].title+' 已完成</div>';}
+    $('finalSummary').innerHTML=html;
+    $('finalModal').className='modal-mask show';
+    launchConfetti();
+  }
+
+  function resetAll(){
+    for(var i=0;i<ORDER.length;i++){tasks[ORDER[i]].done=false;tasks[ORDER[i]].started=false;}
+    $('finalModal').className='modal-mask';
+    resetBoardAll();resetBroom();resetMop();resetDesks();resetPodium();buildElectric();resetDesktop();
+    state.guideSkipped=false;state.guideIndex=0;
+    $('guideBox').style.display='flex';renderGuide();
+    updateGlobal();showTask('board');showToast('已重新开始，七项任务已复位。');
+  }
+
+  function resetArea(id){
+    if(!tasks[id]){return;}
+    if(id==='board'){resetBoardAll();}
+    else if(id==='sweep'){resetBroom();}
+    else if(id==='mop'){resetMop();}
+    else if(id==='desks'){resetDesks();}
+    else if(id==='podium'){resetPodium();}
+    else if(id==='electric'){buildElectric();}
+    else if(id==='desktop'){resetDesktop();}
+    if(tasks[id].done){tasks[id].done=false;updateGlobal();}
+    updateStatusPanel();updateFinishButton();
+    showToast(tasks[id].title+'区域已重置，可重新练习。');
+  }
+
+  function resetBoardAll(){
+    boardCtx.globalCompositeOperation='source-over';
+    drawBoardContent();setEraser('felt',true);$('eraserCursor').style.display='none';
+  }
+
+  /* ================= 初始化事件 ================= */
+  function safeInit(name,fn){
+    try{fn();}
+    catch(e){
+      if(window.console&&window.console.error){window.console.error('[教室劳动互动课堂] '+name+'初始化失败：',e);}
+      showToast(name+'区域初始化异常，其他任务仍可使用。');
+    }
+  }
+
+  function init(){
+    buildNav();
+    updateGlobal();
+    safeInit('擦黑板',initBoard);
+    safeInit('扫地',initSweep);
+    safeInit('拖地',initMop);
+    safeInit('摆桌椅',initDesks);
+    safeInit('收拾讲台',initPodium);
+    safeInit('检查电器',buildElectric);
+    safeInit('清空桌面',initDesktopEvents);
+    renderGuide();showTask('board');
+
+    listen($('finishBtn'),'click',function(){
+      if(isReady(state.current)){completeTask(state.current);}
+    });
+    listen($('guideSkipTop'),'click',skipGuide);
+    listen($('guideSkipInline'),'click',skipGuide);
+    listen($('guideReplay'),'click',replayGuide);
+    listen($('guidePrev'),'click',function(){
+      state.guideIndex--;if(state.guideIndex<0){state.guideIndex=tasks[state.current].guide.length-1;}renderGuide();
+    });
+    listen($('guideNext'),'click',function(){
+      state.guideIndex++;if(state.guideIndex>tasks[state.current].guide.length-1){state.guideIndex=0;showToast('引导已回到第一条，可继续观看。');}renderGuide();
+    });
+    listen($('resetAll'),'click',resetAll);
+    listen($('againBtn'),'click',resetAll);
+    listen($('closeModalBtn'),'click',function(){$('finalModal').className='modal-mask';});
+
+    listen($('stageReset'),'click',function(){resetArea(state.current);});
+  }
+
+  function initDesks(){buildDesks();}
+  function initPodium(){buildPodium();}
+  function initDesktopEvents(){buildDesktop();}
+
+  if(document.readyState==='loading'){
+    listen(document,'DOMContentLoaded',init);
+  }else{init();}
+})();
+</script>
+</body>
+</html>
